@@ -26,7 +26,14 @@ int main(int argc, const char * argv[]) {
                             stringByDeletingLastPathComponent]
                            stringByDeletingLastPathComponent]
                           stringByDeletingLastPathComponent];
-        [[NSWorkspace sharedWorkspace] launchApplication:path];
+        NSURL *appURL = [NSURL fileURLWithPath:path];
+        NSWorkspaceOpenConfiguration *configuration =
+            [NSWorkspaceOpenConfiguration configuration];
+
+        [[NSWorkspace sharedWorkspace]
+            openApplicationAtURL:appURL
+            configuration:configuration
+            completionHandler:nil];
     }
     [NSApp terminate:nil];
 }

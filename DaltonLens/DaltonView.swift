@@ -292,6 +292,15 @@ class DaltonView: MTKView {
             return
         }
         
+        let captureSize = CGSize(
+            width: screenImage!.width,
+            height: screenImage!.height
+        )
+
+        if self.drawableSize != captureSize {
+            self.drawableSize = captureSize
+        }
+        
         let mouseLocation = NSEvent.mouseLocation
         let screenToImageScale = Float(screenImage!.width)/Float(displayRect.width)
         let mouseInImage = CGPoint.init(x: mouseLocation.x,

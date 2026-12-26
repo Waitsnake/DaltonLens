@@ -838,6 +838,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                                     backing: NSWindow.BackingStoreType.buffered,
                                     defer: true);
         
+        self.window!.hasShadow = false
+        
         if let window = self.window {
         
             window.styleMask = .borderless;
@@ -866,7 +868,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Disabling sharing to avoid capturing this window.
         window!.sharingType = NSWindow.SharingType.none
         
-        daltonView = DaltonView.init(frame: window!.frame)
+        let contentView = NSView(frame: NSRect(origin: .zero,
+                                               size: window!.contentView!.bounds.size))
+
+        daltonView = DaltonView(frame: contentView.bounds)
+        daltonView?.autoresizingMask = [.width, .height]
+
         window!.contentView = daltonView
         
         // window!.delegate = daltonView;

@@ -97,7 +97,7 @@ namespace dl
         Image& operator= (Image&& rhs)
         {
             releaseData ();
-            _data = rhs.data;
+            _data = rhs.data();
             _width = rhs._width;
             _height = rhs._height;
             _bytesPerRow = rhs._bytesPerRow;
@@ -121,7 +121,7 @@ namespace dl
             if (!rhs.hasData())
                 return;
                 
-            allocateOwnedBuffer (rhs.width, rhs.height);
+            allocateOwnedBuffer (rhs.width(), rhs.height());
             copyFrom (rhs);
             return *this;
         }
